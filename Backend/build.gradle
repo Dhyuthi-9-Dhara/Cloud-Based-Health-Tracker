@@ -1,0 +1,99 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.3'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+
+    // =========================================================
+    // SPRING BOOT WEB
+    // =========================================================
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // =========================================================
+    // SPRING DATA JPA
+    // =========================================================
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+     
+    // =========================================================
+    // VALIDATION
+    // =========================================================
+
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // =========================================================
+    // SPRING SECURITY
+    // =========================================================
+
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // =========================================================
+    // JWT DEPENDENCIES
+    // =========================================================
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+
+    // =========================================================
+    // POSTGRESQL - SUPABASE
+    // =========================================================
+
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // =========================================================
+    // LOMBOK
+    // =========================================================
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // =========================================================
+    // EMAIL - GMAIL SMTP
+    // =========================================================
+
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+    // =========================================================
+    // TWILIO - SMS + WHATSAPP
+    // =========================================================
+
+    implementation 'com.twilio.sdk:twilio:10.6.4'
+
+    // =========================================================
+    // DEVELOPMENT TOOLS
+    // =========================================================
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // =========================================================
+    // TESTING
+    // =========================================================
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile) {
+    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+}

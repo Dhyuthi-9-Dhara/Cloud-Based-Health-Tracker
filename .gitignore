@@ -1,0 +1,41 @@
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+
+# Backend
+Backend/build/
+Backend/.gradle/
+
+# Environment / secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Spring Boot local configuration with secrets
+Backend/src/main/resources/application.properties
+
+# Allow resources except application.properties
+!Backend/src/main/resources/
+!Backend/src/main/resources/static/
+!Backend/src/main/resources/static/**
+!Backend/src/main/resources/templates/
+!Backend/src/main/resources/templates/**
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Java generated files
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Root Node.js dependencies
+node_modules/
+
+# Log / crash files
+*.log
